@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BelajarPAs: Kuis Gaya Belajar</title>
+    <meta name="description" content="kuis singkat untuk mengetahui kecenderungan gaya belajarmu : Visual, auditori, atau kinestetik">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="topbar">
+            <h1>BelajarPAs</h1>
+            <p class="brand">Kuis Gaya Belajar</p>
+        </div>
+    </header>
+    <main>
+
+        <!-- Halaman Pembuka-->
+         <section class="opening">
+            <div class="container">
+                <h1>Cara belajarmu sebenarnya yang mana?</h1>
+                <p>Jawab 8 pertanyaan singkat tentang kebiasaan belajarmu. Hasilnya akan menunjukkan kecenderungan gaya belajarmu saat ini.</p>
+                <p class="keterangan">Cukup 2 menit. Tidak ada jawaban yang benar atau salah.</p>
+                <button type="button" id="start-btn" class="tombol">Mulai Kuis</button>
+            </div>
+        </section>
+
+        <!-- Halaman Kuis-->
+        <section id="layar-quiz" class="quiz" hidden>
+            <div id="progres" class="progres" aria-hidden="true"></div>
+            <p id="nomor-soal" class="keterangan" aria-live="polite"></p>
+            <h2 id="teks-soal"></h2>
+            <div id="daftar-pilihan" class="pilihan"></div>
+            <div class="baris-tombol">
+                <button type="button" id="tombol-kembali" class="tombol" hidden>Sebelumnya</button>
+                <button type="button" id="tombol-lanjut" class="tombol" hidden>Selanjutnya</button>
+            </div>
+        </section>
+
+        <!-- Halaman formulir nama dan email, sebelum menunjukan hasil-->
+        <section id="layar-formulir" class="layar" hidden>
+            <h2>Hasilmu sudah siap</h2>
+            <p class="keterangan">Silakan isi nama dan email Anda untuk melihat hasil kuis.</p>
+            <form id="formulir" novalidate>
+                <label for="input-nama">Nama</label>
+                <input type="text" id="input-nama" name="nama" autocomplete="name" maxlength="60" required>
+                <label for="input-email">Email</label>
+                <input type="email" id="input-email" name="email" autocomplete="email" maxlength="100" required>
+                <p id="pesan-error" class="pesan-error" role="alert"></p>
+                <button type="submit" id="tombol-lihat-hasil" class="tombol">Lihat Hasil</button>
+            </form>
+            <p class="catatan">*Data Anda akan dijaga kerahasiaannya dan tidak akan dibagikan kepada pihak ketiga.</p>
+        </section>
+
+        <!-- Halaman Hasil-->
+        <section id="layar-hasil" class="layar" hidden>
+            <p id="sapaan" class="keterangan"></p>
+            <p id="jenis-gaya" class="jenis-gaya"></p>
+            <p id="deskripsi-gaya" class="deskripsi-gaya"></p>
+            <div id="skor" class="skor"></div>
+            <h2>Tips untuk kamu</h2>
+            <ul id="daftar-tips" class="tips"></ul>
+            <p class="catatan">Hasil ini menggambarkan kecenderungan gaya belajarmu saat ini, bukan label permanen. kamu bisa memakai kombinasi beberapa gaya belajar.</p>
+            <button type="button" id="tombol-ulang" class="tombol tombol-sekunder">Ulangi Kuis</button>
+        </section>
+        
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
