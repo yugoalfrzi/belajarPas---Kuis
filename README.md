@@ -1,1 +1,1 @@
-ini aplikasi untuk preses rekrutmen
+ini aplikasi untuk presos rekrutmen
