@@ -1,0 +1,439 @@
+/* Reset dasar */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --clr-bg:           #f5f4f1;
+  --clr-surface:      #ffffff;
+  --clr-border:       #e5e1db;
+  --clr-text:         #111111;
+  --clr-muted:        #666260;
+  --clr-accent:       #4f46e5;
+  --clr-accent-soft:  #eeedfb;
+  --clr-accent-hover: #4338ca;
+  --clr-error:        #dc2626;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow: 0 2px 20px rgba(0,0,0,0.07);
+  --shadow-btn: 0 2px 6px rgba(79,70,229,0.22);
+
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ease: 0.2s ease;
+}
+
+html { font-size: 17px; }
+
+body {
+  font-family: var(--font);
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* layar disembunyikan dulu; script.js yang pasang dan lepas .aktif */
+.layar { display: none; }
+.layar.aktif { display: flex; }
+
+.opening { display: none; }
+.opening.aktif { display: flex; }
+
+.quiz { display: none; }
+.quiz.aktif { display: flex; }
+
+/* header */
+header {
+  background: var(--clr-surface);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0.85rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.topbar .brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--clr-accent);
+}
+
+.topbar .brand {
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+}
+
+/* main */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2.5rem 1.25rem 5rem;
+}
+
+/* card base */
+.card {
+  width: 100%;
+  max-width: 580px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 2.25rem 2.25rem;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* layar opening */
+.opening h1 {
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.opening p {
+  color: var(--clr-muted);
+  font-size: 0.93rem;
+}
+
+.note {
+  font-size: 0.8rem;
+  color: var(--clr-muted);
+}
+
+/* layar quiz */
+.quiz {
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Progress bar track */
+.progres-track {
+  width: 100%;
+  max-width: none;
+  height: 4px;
+  background: var(--clr-border);
+  border-radius: 999px;
+  margin-bottom: 1rem;
+  position: absolute;
+  top: 94px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform: none;
+  z-index: 9;
+}
+
+#progres {
+  height: 100%;
+  background: var(--clr-accent);
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+.nomor-soal {
+  font-size: 0.8rem;
+  color: var(--clr-muted);
+  font-weight: 500;
+}
+
+.quiz h2 {
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+}
+
+/* pilihan jawaban */
+.pilihan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pilihan-btn {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  color: var(--clr-text);
+  text-align: left;
+  cursor: pointer;
+  line-height: 1.45;
+  transition: border-color var(--ease), background var(--ease), transform var(--ease);
+}
+
+.pilihan-btn:hover {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-soft);
+  transform: translateY(-1px);
+}
+
+.pilihan-btn:active {
+  transform: translateY(0);
+}
+
+.pilihan-btn.terpilih {
+  border-color: var(--clr-accent);
+  background: var(--clr-accent-soft);
+  color: var(--clr-accent);
+  font-weight: 500;
+}
+
+/* beris tombol dibawah pertanyaan */
+.baris-tombol {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+/* tombol umum */
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.4rem;
+  background: var(--clr-accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-btn);
+  transition: background var(--ease), transform var(--ease), box-shadow var(--ease);
+}
+
+.tombol:hover {
+  background: var(--clr-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(79,70,229,0.3);
+}
+
+.tombol:active {
+  transform: translateY(0);
+}
+
+.tombol-sekunder {
+  background: transparent;
+  color: var(--clr-accent);
+  border: 1.5px solid var(--clr-accent);
+  box-shadow: none;
+}
+
+.tombol-sekunder:hover {
+  background: var(--clr-accent-soft);
+  box-shadow: none;
+}
+
+.tombol-full {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 0.95rem;
+  margin-top: 0.4rem;
+}
+
+/* formulir */
+.layar h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.layar .note {
+  font-size: 0.82rem;
+  color: var(--clr-muted);
+}
+
+#formulir {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+#formulir label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  margin-top: 0.5rem;
+}
+
+#formulir input {
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 0.9rem;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  outline: none;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+#formulir input:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.25);
+  background: var(--clr-surface);
+}
+
+.pesan-error {
+  font-size: 0.8rem;
+  color: var(--clr-error);
+  min-height: 1rem;
+}
+
+.catatan {
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+  line-height: 1.5;
+}
+
+/* halaman hasil */
+#sapaan {
+  font-size: 0.88rem;
+  color: var(--clr-muted);
+}
+
+.jenis-gaya {
+  font-size: clamp(1.15rem, 4vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.deskripsi-gaya {
+  font-size: 0.9rem;
+  color: var(--clr-muted);
+  line-height: 1.65;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+/* bar skor per gaya */
+.skor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skor-baris {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.skor-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--clr-muted);
+  width: 68px;
+  flex-shrink: 0;
+}
+
+.skor-track {
+  flex: 1;
+  height: 6px;
+  background: var(--clr-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.skor-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--clr-border);
+  border-radius: 999px;
+  transition: width 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skor-fill.gaya-V { background: #4f46e5; }
+.skor-fill.gaya-A { background: #0ea5e9; }
+.skor-fill.gaya-K { background: #10b981; }
+
+.skor-persen {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--clr-muted);
+  width: 34px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* tips */
+#layar-hasil h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.tips {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tips li {
+  font-size: 0.88rem;
+  color: var(--clr-muted);
+  padding: 0.65rem 0.9rem;
+  background: var(--clr-bg);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--clr-accent);
+  line-height: 1.5;
+}
+
+/* Layar HP */
+@media (max-width: 480px) {
+  main {
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  .card {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .baris-tombol {
+    flex-direction: column-reverse;
+  }
+
+  .baris-tombol .tombol {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .progres-track {
+    top: 49px;
+    left: 0;
+    right: 0;
+    transform: none;
+    max-width: 100%;
+  }
+}
